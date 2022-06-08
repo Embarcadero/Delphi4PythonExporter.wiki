@@ -23,7 +23,7 @@ When we export entire project, the Application Initialization will happen in a s
 * <u>Form1.pas</u>: parent_window.pas
 * <u>Form2.pas</u>: child_window.pas
 
-Please download all the files in the open the [`D4P_export_demo.dproj`](https://github.com/Embarcadero/Delphi4PythonExporter/blob/main/Samples/Simple_Demo/D4P_export_demo.dproj) project file in the RAD Studio IDE.
+Please download all the files in the [*Simple Demo*](https://github.com/Embarcadero/Delphi4PythonExporter/tree/main/Samples/Simple_Demo) folder and open the [`D4P_export_demo.dproj`](https://github.com/Embarcadero/Delphi4PythonExporter/blob/main/Samples/Simple_Demo/D4P_export_demo.dproj) project file in the RAD Studio IDE.
 
 ![image](https://user-images.githubusercontent.com/17174106/170858364-6b7aba16-2cbc-486a-8c15-c5c52ad8b3ca.png)
 
@@ -41,7 +41,7 @@ The Form images of the `parent_window`(Parent_Form) and `child_window`(Child_For
 
 ![image](https://user-images.githubusercontent.com/17174106/170859155-e2f24717-5ced-48fe-8fe0-e765e4beb12c.png)
  
-* The entered comment in the event method will make sure the method doesn't go away as we save the file. No need to write any run-time implementation code because we don't export the run-time implementation using the Delphi4PythonExporter yet. We have ideas to provide support to export the run-time code implementation from Delphi to Python codebase in future. The major here idea is to create event methods at design time to export them to python to reduce time and effort to create them manually in python.
+* The entered comment in the event method will make sure the method doesn't go away as we save the file. No need to write any run-time implementation code because we don't export the run-time implementation using the Delphi4PythonExporter yet. We have ideas to provide support to export the run-time code implementation from Delphi to Python codebase in future. The major idea here is to create event methods at design time to export them to python to reduce time and effort to create them manually in python.
 
 * Then we shall export the entire application project using **Tools>Export to Python>Export Entire Current Project**
 
@@ -54,7 +54,7 @@ As a result, Exporter creates 3 Python files and 2 form files:
 * [`parent_window.py`](https://github.com/Embarcadero/Delphi4PythonExporter/blob/main/Samples/Simple_Demo/Python_Export/Export_whole_project/parent_window.py) file and it's form file [`parent_window.pyfmx`](https://github.com/Embarcadero/Delphi4PythonExporter/blob/main/Samples/Simple_Demo/Python_Export/Export_whole_project/parent_window.pyfmx)
 * [`child_window.py`](https://github.com/Embarcadero/Delphi4PythonExporter/blob/main/Samples/Simple_Demo/Python_Export/Export_whole_project/child_window.py) file and it's form file [`child_window.pyfmx`](https://github.com/Embarcadero/Delphi4PythonExporter/blob/main/Samples/Simple_Demo/Python_Export/Export_whole_project/child_window.pyfmx)
 
-The form file extension for VCL applications is `.pydfm`. Now it's your turn to create assign a functionality to event method `my_buttonClick` in `parent_window.py` file. First it'll be an empty event method with `pass` in it as part of the export.
+The form file extension for VCL applications is `.pydfm`. Now it's your turn to create assign a functionality to event method `my_buttonClick` in `parent_window.py` file. First it'll be an empty event method with `pass` in it as part of the export. Let's add some code to `parent_window.py` file manually to achieve a desired functionality of our choice.
 
 ![image](https://user-images.githubusercontent.com/17174106/170861758-b57fde9d-948e-497f-bc78-09ec73797289.png)
 
@@ -75,8 +75,11 @@ Find more explanation about how to create GUI application using DelphiFMX and De
 
 ![image](https://user-images.githubusercontent.com/17174106/170862484-2074bbc8-c743-41a7-b11d-119930d70458.png)
 
-* Now you can observe that there's no separate Application initialization file and initialization happens as part of the `parent_window.py` file.
+* Please observe that we provided the results of the export in [*Export_forms_seperately*](https://github.com/Embarcadero/Delphi4PythonExporter/tree/main/Samples/Simple_Demo/Python_Export/Export_forms_separately) folder.
+* Now you can observe that there's no separate Application initialization file and initialization happens as part of the [`parent_window.py`](https://github.com/Embarcadero/Delphi4PythonExporter/blob/main/Samples/Simple_Demo/Python_Export/Export_forms_separately/parent_window.py) file.
 
 ![image](https://user-images.githubusercontent.com/17174106/170862631-7f276013-6040-4bb4-9af4-e671317f53ad.png)
 
-You can now add the code for further imports, event method logics manually in Python files.
+* You can now add the code for further imports, event method logics manually in Python files like we've shown in the previous case.
+
+
